@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laxmi Narasimha Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#B8860B;--gold-light:#D4A843;--gold-dark:#7A5700;
+  --cream:#FFFDF7;--warm:#FFF8EC;--warm2:#FFF3DC;
+  --text:#1C1008;--muted:#7A6040;--soft:#F5EDD5;
+  --border:rgba(184,134,11,0.2);--border2:rgba(184,134,11,0.35);
+  --deep:#2C1800;--white:#FFFFFF;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,253,247,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--deep);letter-spacing:0.5px;line-height:1.2;}
+.nav-logo span{display:block;font-size:10px;font-family:'Josefin Sans',sans-serif;letter-spacing:4px;color:var(--gold);font-weight:300;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:400;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-actions{display:flex;gap:14px;align-items:center;}
+.nav-btn{background:var(--gold);color:#fff;border:none;padding:9px 22px;font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.3s;font-weight:500;}
+.nav-btn:hover{background:var(--gold-dark);}
+.cart-icon{color:var(--gold);font-size:20px;cursor:pointer;position:relative;}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:#C0392B;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;}
+
+.hero{min-height:100vh;background:var(--warm);display:flex;align-items:center;padding:68px 40px 0;position:relative;overflow:hidden;}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-accent{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;border:1px solid var(--border2);pointer-events:none;}
+.hero-accent::before{content:'';position:absolute;inset:50px;border-radius:50%;border:1px solid var(--border);}
+.hero-content{position:relative;z-index:2;max-width:600px;}
+.hero-tag{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:20px;display:block;font-weight:400;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6.5vw,84px);font-weight:300;line-height:1.05;color:var(--deep);margin-bottom:24px;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero p{color:var(--muted);font-size:12px;letter-spacing:1.5px;line-height:2.2;margin-bottom:44px;font-weight:300;max-width:400px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--deep);color:var(--gold-light);border:none;padding:15px 34px;font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:4px;cursor:pointer;font-weight:500;transition:all 0.3s;}
+.btn-primary:hover{background:var(--gold);color:#fff;}
+.btn-outline{background:transparent;color:var(--gold-dark);border:1.5px solid var(--border2);padding:15px 34px;font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:4px;cursor:pointer;font-weight:400;transition:all 0.3s;}
+.btn-outline:hover{background:var(--warm2);border-color:var(--gold);}
+.hero-stats{display:flex;gap:44px;margin-top:56px;padding-top:40px;border-top:1px solid var(--border);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold-dark);font-weight:400;}
+.stat-label{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:3px;}
+
+.marquee-wrap{background:var(--deep);overflow:hidden;padding:13px 0;}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap;}
+.marquee-item{font-size:10px;letter-spacing:4px;color:var(--gold-light);padding:0 28px;font-weight:400;}
+.marquee-dot{color:var(--gold);opacity:0.5;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+section{padding:96px 40px;}
+.section-tag{font-size:9px;letter-spacing:5px;color:var(--gold);display:block;margin-bottom:14px;text-align:center;font-weight:400;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.5vw,50px);font-weight:300;text-align:center;color:var(--deep);margin-bottom:14px;}
+.section-title em{color:var(--gold-dark);font-style:italic;}
+.section-sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.5px;max-width:460px;margin:0 auto 56px;font-weight:300;line-height:2;}
+
+.categories{background:var(--soft);}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.cat-card{background:var(--white);border:1px solid var(--border);cursor:pointer;transition:all 0.3s;padding:36px 24px;text-align:center;position:relative;overflow:hidden;}
+.cat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+.cat-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.cat-card:hover::before{transform:scaleX(1);}
+.cat-emoji{font-size:40px;margin-bottom:16px;display:block;}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--deep);margin-bottom:6px;}
+.cat-count{font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:400;}
+.cat-arrow{font-size:14px;color:var(--gold);margin-top:10px;display:block;opacity:0;transition:all 0.3s;}
+.cat-card:hover .cat-arrow{opacity:1;}
+
+.products{background:var(--cream);}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;}
+.prod-card{background:var(--white);border:1px solid var(--border);cursor:pointer;transition:all 0.3s;}
+.prod-card:hover{border-color:var(--gold-light);transform:translateY(-5px);}
+.prod-img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden;}
+.prod-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:9px;letter-spacing:2px;padding:5px 10px;font-weight:500;}
+.prod-body{padding:18px 20px 22px;}
+.prod-tag{font-size:9px;letter-spacing:3px;color:var(--gold);margin-bottom:7px;font-weight:400;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--deep);margin-bottom:7px;}
+.prod-desc{font-size:11px;color:var(--muted);letter-spacing:0.5px;line-height:1.9;margin-bottom:14px;font-weight:300;}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-dark);font-weight:600;}
+.prod-price span{font-size:12px;font-family:'Josefin Sans',sans-serif;color:#bbb;text-decoration:line-through;margin-left:6px;font-weight:300;}
+.add-btn{background:var(--deep);color:var(--gold-light);border:none;padding:10px 16px;font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:2px;cursor:pointer;transition:all 0.3s;font-weight:400;}
+.add-btn:hover{background:var(--gold);color:#fff;}
+
+.banner{background:var(--deep);text-align:center;padding:100px 40px;position:relative;overflow:hidden;}
+.banner::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;border:1px solid rgba(184,134,11,0.12);pointer-events:none;}
+.banner-tag{font-size:10px;letter-spacing:5px;color:var(--gold);display:block;margin-bottom:18px;}
+.banner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,58px);font-weight:300;color:#FFF8EC;margin-bottom:14px;}
+.banner p{color:rgba(255,248,236,0.5);font-size:11px;letter-spacing:2px;max-width:400px;margin:0 auto 32px;font-weight:300;line-height:2;}
+.discount-pill{display:inline-block;background:transparent;color:var(--gold-light);border:1px solid rgba(184,134,11,0.5);font-size:11px;letter-spacing:3px;padding:8px 24px;margin-bottom:32px;font-weight:400;}
+
+.why{background:var(--warm);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;}
+.why-item{text-align:center;padding:32px 20px;background:var(--white);border:1px solid var(--border);}
+.why-icon{width:56px;height:56px;background:var(--soft);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 18px;}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--deep);margin-bottom:10px;}
+.why-desc{font-size:11px;color:var(--muted);letter-spacing:0.5px;line-height:2;font-weight:300;}
+
+.testimonials{background:var(--soft);}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.test-card{background:var(--white);padding:32px;border:1px solid var(--border);border-top:3px solid var(--gold);}
+.test-stars{color:var(--gold);font-size:13px;letter-spacing:4px;margin-bottom:14px;}
+.test-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.8;margin-bottom:18px;font-weight:300;}
+.test-author{font-size:10px;letter-spacing:3px;color:var(--gold-dark);font-weight:500;}
+.test-city{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px;font-weight:300;}
+
+.newsletter{background:var(--deep);text-align:center;padding:96px 40px;}
+.newsletter h2{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--warm2);margin-bottom:12px;}
+.newsletter p{color:rgba(255,243,220,0.4);font-size:11px;letter-spacing:2px;margin-bottom:32px;font-weight:300;}
+.nl-form{display:flex;gap:0;max-width:440px;margin:0 auto;}
+.nl-input{flex:1;padding:15px 18px;background:rgba(255,248,236,0.08);border:1px solid rgba(184,134,11,0.3);color:var(--warm2);font-family:'Josefin Sans',sans-serif;font-size:11px;outline:none;letter-spacing:1px;}
+.nl-input::placeholder{color:rgba(255,243,220,0.25);}
+.nl-input:focus{border-color:var(--gold);}
+.nl-submit{background:var(--gold);color:#fff;border:none;padding:15px 26px;font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:3px;cursor:pointer;font-weight:500;transition:all 0.3s;white-space:nowrap;}
+.nl-submit:hover{background:var(--gold-light);}
+
+footer{background:#100800;padding:56px 40px 28px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(184,134,11,0.1);}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--warm2);margin-bottom:12px;}
+.footer-about{font-size:11px;color:rgba(255,243,220,0.3);letter-spacing:0.5px;line-height:2;font-weight:300;}
+.footer-col h4{font-size:9px;letter-spacing:4px;color:var(--gold);margin-bottom:18px;font-weight:500;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:11px;}
+.footer-col a{color:rgba(255,243,220,0.35);font-size:11px;text-decoration:none;letter-spacing:0.5px;transition:color 0.3s;font-weight:300;}
+.footer-col a:hover{color:var(--gold-light);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px;}
+.footer-copy{font-size:10px;color:rgba(255,243,220,0.18);letter-spacing:1px;}
+.footer-socials{display:flex;gap:18px;}
+.footer-socials a{font-size:10px;letter-spacing:2px;color:rgba(255,243,220,0.25);text-decoration:none;transition:color 0.3s;}
+.footer-socials a:hover{color:var(--gold);}
+
+.whatsapp-float{position:fixed;bottom:32px;right:32px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-bubble{background:#25D366;color:#fff;border:none;width:58px;height:58px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:26px;transition:all 0.3s;}
+.wa-bubble:hover{background:#1ebe5d;transform:scale(1.08);}
+.wa-tooltip{background:var(--deep);color:var(--warm2);font-size:10px;letter-spacing:2px;padding:8px 16px;border-radius:2px;white-space:nowrap;border-left:2px solid #25D366;font-family:'Josefin Sans',sans-serif;}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(28,16,8,0.45);z-index:199;display:none;}
+.cart-overlay.open{display:block;}
+.cart-sidebar{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:var(--cream);z-index:200;transition:right 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;}
+.cart-sidebar.open{right:0;}
+.cart-head{padding:26px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.cart-head-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--deep);}
+.cart-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);}
+.cart-items{flex:1;overflow-y:auto;padding:18px 28px;}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.cart-item-img{width:60px;height:76px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--deep);margin-bottom:3px;}
+.cart-item-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
+.cart-item-price{font-size:13px;color:var(--gold-dark);font-weight:500;}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:#ccc;font-size:15px;}
+.cart-item-remove:hover{color:#C0392B;}
+.cart-empty{text-align:center;padding:56px 20px;}
+.cart-empty p{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--muted);font-style:italic;}
+.cart-foot{padding:22px 28px;border-top:1px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.cart-total-label{font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:500;}
+.cart-total-amount{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--deep);}
+.checkout-btn{width:100%;background:var(--deep);color:var(--gold-light);border:none;padding:16px;font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:4px;cursor:pointer;transition:all 0.3s;font-weight:500;}
+.checkout-btn:hover{background:var(--gold);color:#fff;}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--deep);color:var(--gold-light);padding:14px 24px;font-size:11px;letter-spacing:1.5px;z-index:300;opacity:0;transition:all 0.4s;border-bottom:2px solid var(--gold);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+@media(max-width:768px){nav{padding:0 18px;}.nav-links{display:none;}section{padding:60px 20px;}.hero{padding:68px 20px 40px;}.footer-top{grid-template-columns:1fr 1fr;}.cart-sidebar{width:100%;right:-100%;}  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Laxmi Narasimha Silks<span>EST. NIZAMABAD · SINCE 2008</span></div>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+    <div class="cart-icon" onclick="openCart()">🛍<span class="cart-badge" id="cart-count">0</span></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <span class="hero-tag">PREMIUM TEXTILES · NIZAMABAD'S FINEST</span>
+    <h1>The Art of<br><em>Exquisite</em><br>Fabric</h1>
+    <p>17 Years of curating India's finest silks, sarees and textiles — from traditional Kanjeevarams to luxurious Banarasi weaves — now delivered to your doorstep.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+      <button class="btn-outline" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">VIEW CATEGORIES</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-label">FABRIC VARIETIES</div></div>
+      <div><div class="stat-num">17+</div><div class="stat-label">YEARS OF LEGACY</div></div>
+      <div><div class="stat-num">12K+</div><div class="stat-label">HAPPY CUSTOMERS</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">KANJIVARAM SILKS</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">BANARASI WEAVES</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">POCHAMPALLY IKAT</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">PURE COTTON SAREES</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">CHANDERI FABRICS</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">PATOLA SILK</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">TUSSAR SILK</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">DHARMAVARAM SILK</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">KANJIVARAM SILKS</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">BANARASI WEAVES</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">POCHAMPALLY IKAT</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">PURE COTTON SAREES</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">CHANDERI FABRICS</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">PATOLA SILK</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">TUSSAR SILK</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">DHARMAVARAM SILK</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<section class="categories" id="categories">
+  <span class="section-tag">BROWSE BY CATEGORY</span>
+  <h2 class="section-title">Our <em>Collections</em></h2>
+  <p class="section-sub">Handpicked from master weavers across India</p>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterProducts('SILK')"><span class="cat-emoji">🥻</span><div class="cat-name">Silk Sarees</div><div class="cat-count">48 STYLES</div><span class="cat-arrow">→</span></div>
+    <div class="cat-card" onclick="filterProducts('COTTON')"><span class="cat-emoji">🌿</span><div class="cat-name">Cotton Fabrics</div><div class="cat-count">63 STYLES</div><span class="cat-arrow">→</span></div>
+    <div class="cat-card" onclick="filterProducts('BRIDAL')"><span class="cat-emoji">👑</span><div class="cat-name">Bridal Collection</div><div class="cat-count">29 STYLES</div><span class="cat-arrow">→</span></div>
+    <div class="cat-card" onclick="filterProducts('DRESS')"><span class="cat-emoji">✨</span><div class="cat-name">Dress Materials</div><div class="cat-count">91 STYLES</div><span class="cat-arrow">→</span></div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <span class="section-tag">FEATURED PRODUCTS</span>
+  <h2 class="section-title">Our <em>Bestsellers</em></h2>
+  <p class="section-sub">Each piece tells a story of skilled craftsmanship and timeless beauty</p>
+  <div class="prod-grid" id="prod-grid"></div>
+</section>
+
+<section class="banner">
+  <span class="banner-tag">EXCLUSIVE OFFER</span>
+  <div class="discount-pill">USE CODE: LNS20</div>
+  <h2>Wedding Season<br>Special</h2>
+  <p>Get 20% off on all bridal sarees and premium silk collections this festive season</p>
+  <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP THE SALE</button>
+</section>
+
+<section class="why" id="why">
+  <span class="section-tag">WHY CHOOSE US</span>
+  <h2 class="section-title">Crafted with <em>Integrity</em></h2>
+  <p class="section-sub">Four decades of trust — authentic Indian textiles at their finest</p>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-icon">🌟</div><div class="why-title">100% Authentic</div><p class="why-desc">Every fabric is sourced directly from master weavers and certified artisans across India</p></div>
+    <div class="why-item"><div class="why-icon">🚚</div><div class="why-title">Free Delivery</div><p class="why-desc">Complimentary shipping across India on orders above ₹2,000, delivered in 3–5 business days</p></div>
+    <div class="why-item"><div class="why-icon">🔄</div><div class="why-title">Easy Returns</div><p class="why-desc">Hassle-free 7-day returns on unworn items with a full refund guarantee</p></div>
+    <div class="why-item"><div class="why-icon">💎</div><div class="why-title">Premium Quality</div><p class="why-desc">Each fabric passes a 12-point quality check before it reaches your hands</p></div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <span class="section-tag">CUSTOMER LOVE</span>
+  <h2 class="section-title">What They <em>Say</em></h2>
+  <p class="section-sub">Trusted by thousands of families across India for generations</p>
+  <div class="test-grid">
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"The Kanjeevaram saree I ordered was breathtaking — the zari work is extraordinary. My daughter wore it at her wedding and received endless compliments."</p><div class="test-author">PRIYA VENKATARAMAN</div><div class="test-city">Chennai, Tamil Nadu</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Been shopping at Laxmi Narasimha Silks for 20 years in person. The online store has the same quality and warmth. Packaging was gorgeous too!"</p><div class="test-author">RADHA KRISHNAMURTHY</div><div class="test-city">Hyderabad, Telangana</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Ordered Banarasi silk for my mother's birthday. The colour was vibrant and exactly as shown. Delivery was so quick. Definitely a repeat customer."</p><div class="test-author">ANANYA SHARMA</div><div class="test-city">Mumbai, Maharashtra</div></div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <span class="banner-tag">JOIN OUR CIRCLE</span>
+  <h2>Stay in the Loop</h2>
+  <p>Be the first to know about new arrivals, exclusive offers and festive collections</p>
+  <div class="nl-form">
+    <input type="email" class="nl-input" placeholder="YOUR EMAIL ADDRESS" id="nl-email">
+    <button class="nl-submit" onclick="subscribe()">SUBSCRIBE</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-logo">Laxmi Narasimha Silks</div><p class="footer-about">Established in 2008 in the heart of Nizamabad, we have been bringing India's finest textiles to discerning customers for over four decades.</p></div>
+    <div class="footer-col"><h4>SHOP</h4><ul><li><a href="#">Silk Sarees</a></li><li><a href="#">Cotton Fabrics</a></li><li><a href="#">Bridal Collection</a></li><li><a href="#">Dress Materials</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+    <div class="footer-col"><h4>HELP</h4><ul><li><a href="#">Shipping Info</a></li><li><a href="#">Returns Policy</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Track Order</a></li><li><a href="#">FAQs</a></li></ul></div>
+    <div class="footer-col"><h4>CONTACT</h4><ul><li><a href="#">+91 98765 43210</a></li><li><a href="#">info@lnsilks.in</a></li><li><a href="#">Nizamabad, Telangana</a></li><li><a href="#">Mon–Sat: 10am–9pm</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Laxmi Narasimha Silks. All rights reserved.</div>
+    <div class="footer-socials"><a href="#">INSTAGRAM</a><a href="#">FACEBOOK</a><a href="#">WHATSAPP</a></div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<div class="whatsapp-float">
+  <div class="wa-tooltip">Chat with us on WhatsApp</div>
+  <button class="wa-bubble" onclick="openWhatsApp()" title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.545 5.873L.057 23.272a.75.75 0 0 0 .916.916l5.399-1.488A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.686-.502-5.23-1.38l-.374-.217-3.874 1.068 1.068-3.874-.217-.374A9.958 9.958 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  </button>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-head"><div class="cart-head-title">Your Cart</div><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-foot" id="cart-foot" style="display:none;">
+    <div class="cart-total"><div class="cart-total-label">TOTAL AMOUNT</div><div class="cart-total-amount" id="cart-total">₹0</div></div>
+    <button class="checkout-btn">PROCEED TO CHECKOUT →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP_NUMBER = '919876543210';
+const WHATSAPP_MSG = encodeURIComponent('Hello! I am interested in your textile collection at Laxmi Narasimha Silks.');
+function openWhatsApp(){ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+WHATSAPP_MSG,'_blank'); }
+
+const products=[
+  {id:1,name:"Kanjivaram Silk Saree",tag:"SILK SAREES",emoji:"🥻",image:"./Images/QX3C7406.JPG",desc:"Pure mulberry silk with traditional gold zari border",price:8999,original:11500,badge:"BESTSELLER",bg:"#FFF0E6"},
+  {id:2,name:"Banarasi Silk Saree",tag:"SILK SAREES",emoji:"👘",image:"./Images/QX3C7406.JPG",desc:"Rich brocade weave with floral motifs and silver zari",price:12500,original:16000,badge:"NEW",bg:"#F5F0FF"},
+  {id:3,name:"Pochampally Ikat Saree",tag:"COTTON",emoji:"🎨",image:"./Images/QX3C7406.JPG",desc:"Handloom cotton with geometric ikat patterns from Telangana",price:3200,original:4000,badge:"POPULAR",bg:"#F0FFF4"},
+  {id:4,name:"Chanderi Silk Cotton",tag:"DRESS MATERIALS",emoji:"✨",image:"./Images/QX3C7406.JPG",desc:"Lightweight fabric with delicate woven motifs for festive wear",price:4800,original:6200,badge:"",bg:"#EEF5FF"},
+  {id:5,name:"Bridal Dharmavaram",tag:"BRIDAL",emoji:"👑",image:"./Images/QX3C7406.JPG",desc:"Heavy silk with traditional temple border for auspicious occasions",price:18500,original:24000,badge:"PREMIUM",bg:"#FFF5EE"},
+  {id:6,name:"Tussar Silk Saree",tag:"SILK SAREES",emoji:"🌾",image:"./Images/QX3C7406.JPG",desc:"Natural golden-hued wild silk with tribal embroidery accents",price:5600,original:7200,badge:"",bg:"#FFFBF0"},
+  {id:7,name:"Pure Cotton Handloom",tag:"COTTON",emoji:"🌿",image:"./Images/QX3C7406.JPG",desc:"Breathable handwoven cotton perfect for daily elegant wear",price:1800,original:2400,badge:"SALE",bg:"#F0FFF8"},
+  {id:8,name:"Patola Silk Dupatta",tag:"DRESS MATERIALS",emoji:"🎀",image:"./Images/QX3C7406.JPG",desc:"Double ikat weave with vibrant geometric patterns from Gujarat",price:6400,original:8000,badge:"",bg:"#FFF0F8"},
+  {id:9,name:"Pure Pattu Saree",tag:"BRIDAL",emoji:"🎀",image:"./Images/QX3C7406.JPG",desc:"Pure Handloom pattu saree from Dharmavaram",price:6400,original:8000,badge:"",bg:"#FFF0F8"},
+];
+
+let cart=[];
+function renderProducts(list){
+  document.getElementById('prod-grid').innerHTML=list.map(p=>`
+    <div class="prod-card">
+      <div class="prod-img" style="background:${p.bg};">${p.badge?`<div class="prod-badge">${p.badge}</div>`:''}<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="prod-body">
+        <div class="prod-tag">${p.tag}</div>
+        <div class="prod-name">${p.name}</div>
+        <p class="prod-desc">${p.desc}</p>
+        <div class="prod-footer">
+          <div class="prod-price">₹${p.price.toLocaleString('en-IN')}<span>₹${p.original.toLocaleString('en-IN')}</span></div>
+          <button class="add-btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filterProducts(cat){
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  const f=products.filter(p=>p.tag.includes(cat));
+  renderProducts(f.length?f:products);
+}
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty=(ex.qty||1)+1; else cart.push({...p,qty:1});
+  updateCart(); showToast(p.name+' added to cart');
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function updateCart(){
+  const count=cart.reduce((a,b)=>a+(b.qty||1),0);
+  document.getElementById('cart-count').textContent=count;
+  const list=document.getElementById('cart-items-list'),foot=document.getElementById('cart-foot');
+  if(!cart.length){list.innerHTML='<div class="cart-empty"><p>Your cart is empty</p></div>';foot.style.display='none';}
+  else{
+    list.innerHTML=cart.map(i=>`<div class="cart-item"><div class="cart-item-img">${i.emoji}</div><div class="cart-item-info"><div class="cart-item-name">${i.name}</div><div class="cart-item-sub">${i.tag} · QTY ${i.qty||1}</div><div class="cart-item-price">₹${(i.price*(i.qty||1)).toLocaleString('en-IN')}</div></div><button class="cart-item-remove" onclick="removeFromCart(${i.id})">✕</button></div>`).join('');
+    const total=cart.reduce((a,b)=>a+b.price*(b.qty||1),0);
+    document.getElementById('cart-total').textContent='₹'+total.toLocaleString('en-IN');
+    foot.style.display='block';
+  }
+}
+function openCart(){document.getElementById('cart-sidebar').classList.add('open');document.getElementById('cart-overlay').classList.add('open');}
+function closeCart(){document.getElementById('cart-sidebar').classList.remove('open');document.getElementById('cart-overlay').classList.remove('open');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent='✓ '+msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function subscribe(){const e=document.getElementById('nl-email');if(e.value&&e.value.includes('@')){showToast('Thank you for subscribing!');e.value='';}else showToast('Please enter a valid email');}
+renderProducts(products);updateCart();
+</script>
+</body>
+</html>
